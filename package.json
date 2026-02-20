@@ -1,0 +1,27 @@
+{
+  "name": "agentic-development",
+  "version": "1.0.0",
+  "description": "Multi-agent TDD environment with state-persisted iteration loop",
+  "scripts": {
+    "agent": "ts-node src/orchestrator/index.ts",
+    "agent:coord": "npm run agent -- --coord",
+    "agent:sub": "npm run agent -- --sub",
+    "agent:auto": "npm run agent -- --auto",
+    "test": "jest",
+    "test:contract": "jest --testPathPattern=contract",
+    "test:edge": "jest --testPathPattern=tests",
+    "prettier:fix": "prettier --write '**/*.{ts,tsx,json,md}'"
+  },
+  "devDependencies": {
+    "@types/jest": "^29.5.12",
+    "@types/node": "^20.14.0",
+    "jest": "^29.7.0",
+    "prettier": "^3.8.1",
+    "ts-jest": "^29.1.5",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.4.5"
+  },
+  "dependencies": {
+    "@anthropic-ai/claude-code": "^2.1.45"
+  }
+}

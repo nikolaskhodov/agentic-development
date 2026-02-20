@@ -1,0 +1,90 @@
+import fs from "fs";
+import path from "path";
+import { coordJsonPath, implJsonPath } from "./state";
+
+function readFileOr(filePath: string, fallback: string): string {
+  return fs.existsSync(filePath) ? fs.readFileSync(filePath, "utf8") : fallback;
+}
+
+function readDirFiles(dir: string): string {
+  if (!fs.existsSync(dir)) return "[directory not found]";
+  const files = fs
+    .readdirSync(dir)
+    .filter((f) => f.endsWith(".ts") || f.endsWith(".js"))
+    .sort();
+  if (files.length === 0) return "[no files yet]";
+  return files
+    .map((f) => {
+      const full = path.join(dir, f);
+      return `--- ${full} ---\n${fs.readFileSync(full, "utf8")}`;
+    })
+    .join("\n\n");
+}
+
+export function buildCoordinatorContext(iter: number): string {
+  const prevCoord =
+    iter > 1
+      ? readFileOr(coordJsonPath(iter - 1), "[none]")
+      : "[first iteration]";
+  const prevImpl =
+    iter > 1
+      ? readFileOr(implJsonPath(iter - 1), "[none]")
+      : "[first iteration]";
+  const currImpl = readFileOr(implJsonPath(iter), "[not yet created]");
+
+  return `\
+You are running as the Coordinator agent (iteration ${iter}).
+
+Current iteration: ${iter}
+Expected output file: ${coordJsonPath(iter)}
+
+=== REQUIREMENTS (docs/requirements.txt) ===
+${readFileOr("docs/requirements.txt", "[file not yet created]")}
+
+=== CONTRACT TESTS (contract/__tests__/) ===
+${readDirFiles("contract/__tests__")}
+
+=== PREVIOUS ITERATION — COORDINATOR LOG ===
+${prevCoord}
+
+=== PREVIOUS ITERATION — IMPL LOG ===
+${prevImpl}
+
+=== CURRENT ITERATION IMPL LOG (if exists) ===
+${currImpl}
+
+Follow your agent identity precisely.
+Write your JSON output to: ${coordJsonPath(iter)}`;
+}
+
+export function buildSubAgentContext(
+  iter: number,
+  agent: "coder" | "tester",
+): string {
+  const coordJson = readFileOr(
+    coordJsonPath(iter),
+    "[coordinator log missing — run coordinator first]",
+  );
+  const currentSrc = readFileOr("src/index.ts", "[file does not exist yet]");
+
+  return `\
+You are running as the '${agent}' agent (iteration ${iter}).
+
+Current iteration: ${iter}
+Expected output file: ${implJsonPath(iter)}
+
+=== COORDINATOR PLAN ===
+${coordJson}
+
+=== CURRENT src/index.ts ===
+${currentSrc}
+
+=== CONTRACT TESTS (contract/__tests__/) ===
+${readDirFiles("contract/__tests__")}
+
+=== EXISTING EDGE-CASE TESTS (tests/) ===
+${readDirFiles("tests")}
+
+Follow your agent identity precisely.
+Write/update your JSON output to: ${implJsonPath(iter)}`;
+}
