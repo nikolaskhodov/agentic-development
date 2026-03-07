@@ -1,0 +1,53 @@
+1. Updated Technical Stack
+
+    Runtime: Node.js 22.x (LTS).
+
+    HTTP Client: Native fetch (Stable in Node 22). No axios or got required.
+
+    Validation: Valibot (Lightweight/Tree-shakable) or Zod.
+
+    Utility: date-fns for robust date formatting.
+
+2. Implementation Requirements
+A. Request Configuration
+
+    Timeout: Implement a strict 5-second timeout using AbortSignal.timeout(5000).
+
+    Headers: Include a professional User-Agent (e.g., CNB-Scraper-Bot/1.0 (+https://yourdomain.com)).
+
+    Encoding: Explicitly handle the response as text().
+
+B. The "Pipe-Delimited" Parser Logic
+
+The agent must implement a robust parser that:
+
+    Skips Header Metadata: The first line is metadata (Date #Sequence). The second line contains the actual headers.
+
+    Strict Row Validation: Use the pipe (|) character as the delimiter.
+
+    Decimal Handling: Though CNB usually uses dots in the .txt version, the agent must be resilient to potential locale-based numeric strings (converting 1.234,50 patterns if they appear).
+
+    Date Parsing: The date in the first line is usually in the format DD.MMM.YYYY (e.g., 17.Mar.2026). The agent must parse this correctly to ensure the data matches the requested date.
+
+C. Validation Schema (Input for Agent)
+
+The agent should use a schema-first approach. For instance, using Valibot:
+TypeScript
+
+import * as v from 'valibot';
+
+const CNBRowSchema = v.object({
+  country: v.string(),
+  currency: v.string(),
+  amount: v.number(),
+  code: v.string(),
+  rate: v.number(),
+});
+
+D. Error States to Handle
+
+    HTTP 404: Triggered if a date is too far in the past or the URL is malformed.
+
+    Empty Response: Handle cases where the CNB server returns a 200 OK but an empty body (common during maintenance).
+
+    Partial Data: If a row is missing a column (e.g., USD row but no Rate), the agent must log the error and continue, rather than crashing.

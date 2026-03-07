@@ -5,7 +5,7 @@ const LOGS_DIR = path.resolve(".development/logs");
 const ITER_FILE = path.resolve(".development/current_iteration.txt");
 
 export function readIteration(): number {
-  return parseInt(fs.readFileSync(ITER_FILE, "utf8").trim(), 10);
+  return parseInt(fs.readFileSync(ITER_FILE, "utf8").trim(), 10) ?? 1;
 }
 
 export function writeIteration(n: number): void {

@@ -13,6 +13,8 @@
     "prettier:fix": "prettier --write '**/*.{ts,tsx,json,md}'"
   },
   "devDependencies": {
+    "@anthropic-ai/claude-code": "^2.1.71",
+    "@qwen-code/qwen-code": "^0.10.5",
     "@types/jest": "^29.5.12",
     "@types/node": "^20.14.0",
     "jest": "^29.7.0",
@@ -20,8 +22,5 @@
     "ts-jest": "^29.1.5",
     "ts-node": "^10.9.2",
     "typescript": "^5.4.5"
-  },
-  "dependencies": {
-    "@anthropic-ai/claude-code": "^2.1.45"
   }
 }

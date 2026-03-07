@@ -80,10 +80,10 @@ ${coordJson}
 ${currentSrc}
 
 === CONTRACT TESTS (contract/__tests__/) ===
-${readDirFiles("contract/__tests__")}
+${readDirFiles("src/contract/__tests__")}
 
 === EXISTING EDGE-CASE TESTS (tests/) ===
-${readDirFiles("tests")}
+${readDirFiles("src/tests")}
 
 Follow your agent identity precisely.
 Write/update your JSON output to: ${implJsonPath(iter)}`;

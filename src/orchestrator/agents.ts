@@ -1,6 +1,6 @@
+import { spawn } from "child_process";
 import fs from "fs";
 import path from "path";
-import { query, type SDKMessage } from "@anthropic-ai/claude-code";
 import { buildCoordinatorContext, buildSubAgentContext } from "./context";
 import { coordJsonPath, implJsonPath } from "./state";
 
@@ -9,11 +9,26 @@ const COORDINATOR_TOOLS = ["Read", "Write", "Glob", "Grep"];
 const CODER_TOOLS = ["Read", "Write", "Edit", "Bash", "Glob", "Grep"];
 const TESTER_TOOLS = ["Read", "Write", "Edit", "Bash", "Glob", "Grep"];
 
+const CLAUDE_BIN = path.resolve("./node_modules/.bin/claude");
+
 function loadSystemPrompt(agent: "coordinator" | "coder" | "tester"): string {
   const p = path.resolve(`.agents/${agent}.md`);
   if (!fs.existsSync(p)) throw new Error(`Agent definition not found: ${p}`);
   return fs.readFileSync(p, "utf8");
 }
+
+type StreamMessage =
+  | { type: "assistant"; message: { content: ContentBlock[] } }
+  | { type: "result"; subtype: string };
+
+type ContentBlock =
+  | { type: "text"; text: string }
+  | {
+      type: "tool_use";
+      name: string;
+      input: Record<string, unknown>;
+    }
+  | { type: "thinking"; thinking: string };
 
 async function runAgent(params: {
   label: string;
@@ -34,50 +49,94 @@ async function runAgent(params: {
   console.log(`  ${label}`);
   console.log("━".repeat(50));
 
-  let turnCount = 0;
-  let lastToolName = "";
+  const args = [
+    "--print",
+    "--output-format",
+    "stream-json",
+    "--system-prompt",
+    systemPrompt,
+    "--allowed-tools",
+    allowedTools.join(","),
+    "--max-turns",
+    String(maxTurns),
+    "--verbose",
+    // "--dangerously-skip-permissions",
+  ];
 
-  for await (const message of query({
-    prompt: userPrompt,
-    options: {
-      systemPrompt,
-      allowedTools,
-      maxTurns,
+  // Unset CLAUDECODE so the nested-session guard doesn't fire
+  const env = { ...process.env };
+  delete env.CLAUDECODE;
+
+  return new Promise((resolve, reject) => {
+    const child = spawn(CLAUDE_BIN, args, {
       cwd: process.cwd(),
-    },
-  })) {
-    handleMessage(message, label, {
-      turnCount: ++turnCount,
-      lastToolName: (t) => {
-        lastToolName = t;
-      },
+      env,
+      stdio: ["pipe", "pipe", "pipe"],
     });
-  }
 
-  console.log(`\n✓ ${label} complete.`);
+    // Deliver user prompt via stdin
+    child.stdin.write(userPrompt);
+    child.stdin.end();
+
+    let buffer = "";
+
+    child.stdout.on("data", (chunk: Buffer) => {
+      buffer += chunk.toString();
+      const lines = buffer.split("\n");
+      buffer = lines.pop() ?? "";
+
+      for (const line of lines) {
+        const trimmed = line.trim();
+        if (!trimmed) continue;
+        try {
+          const msg = JSON.parse(trimmed) as StreamMessage;
+          handleMessage(msg, label);
+        } catch {
+          process.stdout.write(trimmed + "\n");
+        }
+      }
+    });
+
+    child.stderr.on("data", (chunk: Buffer) => {
+      process.stderr.write(chunk);
+    });
+
+    child.on("error", reject);
+
+    child.on("close", (code) => {
+      console.log(`\n✓ ${label} complete.`);
+      if (code !== 0) {
+        reject(new Error(`${label} exited with code ${code}`));
+      } else {
+        resolve();
+      }
+    });
+  });
 }
 
-function handleMessage(
-  msg: SDKMessage,
-  _label: string,
-  ctx: { turnCount: number; lastToolName: (n: string) => void },
-): void {
+function handleMessage(msg: StreamMessage, _label: string): void {
   if (msg.type === "assistant") {
-    const content = msg.message.content;
-    for (const block of content) {
+    for (const block of msg.message.content) {
       if (block.type === "text" && block.text.trim()) {
-        // Print non-empty text blocks from the agent
         process.stdout.write(block.text);
       } else if (block.type === "tool_use") {
-        ctx.lastToolName(block.name);
-        process.stdout.write(`\n  [tool] ${block.name}`);
-        if ("path" in (block.input as Record<string, unknown>)) {
+        if ("file_path" in block.input) {
+          process.stdout.write(`[tool] ${block.name} ${block.input.file_path}`);
+        } else if ("command" in block.input && "description" in block.input) {
+          process.stdout.write(`[tool] ${block.input.description}:\n`);
+          process.stdout.write(`[tool]   ${block.input.command}\n`);
+        } else {
           process.stdout.write(
-            ` → ${(block.input as Record<string, unknown>).path}`,
+            `[tool] ${block.name} ${JSON.stringify(block.input)}`,
           );
         }
-        process.stdout.write("\n");
+      } else if (block.type === "thinking") {
+        process.stdout.write(`[thinking] ${block.thinking}`);
+      } else {
+        process.stdout.write(`!!! [${block.type}] ${JSON.stringify(block)}`);
       }
+      process.stdout.write("\n");
+      process.stdout.write("\n");
     }
   } else if (msg.type === "result") {
     if (msg.subtype === "error_max_turns") {
@@ -96,7 +155,6 @@ export async function runCoordinator(iter: number): Promise<void> {
     allowedTools: COORDINATOR_TOOLS,
   });
 
-  // Confirm output was written
   const out = coordJsonPath(iter);
   if (!fs.existsSync(out)) {
     console.warn(`⚠ Warning: expected ${out} was not written by coordinator.`);
