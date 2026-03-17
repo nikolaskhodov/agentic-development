@@ -1,0 +1,12 @@
+{
+  "iteration": 1,
+  "agent": "coder",
+  "task_received": "Implement the `getCNBExchangeRates(date?: Date): Promise<CNBExchangeRate[]>` function in `src/core/index.ts`. The function must fetch from CNB.cz, parse the pipe-delimited format, and return normalized per-unit CZK rates.",
+  "files_modified": [
+    "src/core/index.ts"
+  ],
+  "implementation_notes": "Implemented the full fetch-and-parse pipeline in src/core/index.ts:\n\n1. URL construction: formats the optional date as DD.MM.YYYY using UTC methods to avoid timezone-induced off-by-one shifts.\n\n2. HTTP request: uses native fetch with AbortSignal.timeout(5000) and the required User-Agent header. Throws descriptive errors on HTTP 404, other non-ok statuses, or empty response body.\n\n3. Parser: skips line 0 (metadata) and line 1 (column headers), then splits each remaining line on '|'. Validates column count (must be 5); logs and skips malformed rows. Validates amount != 0 and rate is numeric.\n\n4. CRITICAL FIX — parseLocaleNumber bug: Initial implementation used a regex that incorrectly classified '64.412' (standard English decimal) as a European thousands-separated number ('64' thousand + '.412'), producing 64412 and ultimately rate=644.12. Fixed by checking for a comma first — only apply European-format stripping when a comma is present.\n\n5. Rate semantics: `rate` and `czkRatePerUnit` are both set to `rawRate / amount` (per-unit CZK value). For THB: 64.412 / 100 = 0.64412, matching the contract assertion.\n\n6. `currency` field: mapped to the ISO code column ('THB') rather than the currency name column ('baht'), because the contract test asserts `rate.currency === 'THB'`.\n\n7. Date parsing: handles both '16 Mar 2024 #54' and '17.Mar.2026 #99' formats, returning DD.MM.YYYY strings.",
+  "contract_tests_passed": true,
+  "test_output": "PASS src/contract/__tests__/core.test.ts\n  exchange rate scraping\n    ✓ parses the Thai baht rate on 16.03.2024 (51 ms)\n\nTest Suites: 1 passed, 1 total\nTests:       1 passed, 1 total\nSnapshots:   0 total\nTime:        0.252 s, estimated 1 s",
+  "status": "success"
+}

@@ -1,0 +1,18 @@
+{
+  "iteration": 1,
+  "assigned_to": "coder",
+  "next_task": "Implement the `getCNBExchangeRates(date?: Date): Promise<CNBExchangeRate[]>` function in `src/core/index.ts`. The function must:\n\n1. **Fetch from CNB.cz** using the URL pattern:\n   `https://www.cnb.cz/en/financial-markets/foreign-exchange-market/central-bank-exchange-rate-fixing/central-bank-exchange-rate-fixing/daily.txt?date=DD.MM.YYYY`\n   where the date is formatted as DD.MM.YYYY (e.g., `16.03.2024`).\n   If no date is provided, omit the `?date=` param to fetch the latest available fixing.\n\n2. **Use AbortSignal.timeout(5000)** for a strict 5-second HTTP timeout.\n\n3. **Include a User-Agent header**: `CNB-Scraper-Bot/1.0 (+https://yourdomain.com)`\n\n4. **Read response as text()** explicitly.\n\n5. **Parse the pipe-delimited format**:\n   - Line 0: metadata line like `16 Mar 2024 #54` — skip it (but optionally parse the date).\n   - Line 1: header row `Country|Currency|Amount|Code|Rate` — skip it.\n   - Lines 2+: data rows like `Thailand|baht|100|THB|64.412` — parse each as a `CNBExchangeRate`.\n\n6. **CRITICAL — `rate` field semantics**: The contract test asserts `bahtRate.rate === 64.412 / 100` (i.e., `0.64412`). This means `rate` must store the **CZK per 1 unit of foreign currency** (`raw_rate / amount`). Do NOT store the raw file rate in this field. The `czkRatePerUnit` field should also be set to the same value (`raw_rate / amount`) for consistency with the interface.\n\n7. **Error handling**:\n   - HTTP 404 → throw a descriptive error.\n   - Empty response body → throw a descriptive error.\n   - Partial/malformed row (wrong column count, non-numeric amount/rate) → log the error with `console.error` and skip the row (do not crash).\n   - Handle locale-variant decimals: convert `1.234,50` patterns to `1234.50` before `parseFloat`.\n\n8. **Date field**: Populate `date` on each row with the date string parsed from the file header (line 0), formatted as a string (e.g., `'16.03.2024'` or the format present in the file).\n\n9. Do NOT modify any file in `src/contract/`. Only modify `src/core/index.ts`.\n\n10. After implementing, run `npm test` to verify the contract test passes. Write your result to `.development/logs/iteration_1_impl.json`.",
+  "reasoning": "This is iteration 1. The project implements a CNB (Czech National Bank) exchange rate scraper. The file `src/core/index.ts` exists but contains only an empty stub — `getCNBExchangeRates` has no implementation body and returns `undefined`, causing the contract test to fail with `TypeError: Cannot read properties of undefined (reading 'find')`. The single contract test (`core.test.ts`) fetches rates for 2024-03-16 and asserts the Thai Baht (THB) rate equals `64.412 / 100 = 0.64412`. This is the per-unit CZK rate (raw rate 64.412 divided by the amount 100). The coder must implement the full fetch-and-parse pipeline, paying close attention to the `rate` field semantics: the contract test expects `rate` to be the normalized per-unit value, not the raw file value. The tester has no edge-case tests yet, but those will be written after the contract test passes.",
+  "contract_failures": [
+    "exchange rate scraping > parses the Thai baht rate on 16.03.2024"
+  ],
+  "files_to_read": [
+    "src/core/index.ts",
+    "src/docs/requirements.txt",
+    "src/contract/__tests__/core.test.ts"
+  ],
+  "files_to_write": [
+    "src/core/index.ts",
+    ".development/logs/iteration_1_impl.json"
+  ]
+}
