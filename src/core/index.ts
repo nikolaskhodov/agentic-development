@@ -1,20 +1,88 @@
-/**
- * Fetches and parses exchange rates from CNB.cz.
- * @param date - Optional date to fetch. Defaults to the latest available fixing.
- * @returns A promise resolving to an array of normalized currency objects.
- */
-export async function getCNBExchangeRates(
-  date?: Date,
-): Promise<CNBExchangeRate[]> {
-  // Implementation logic here
+// core.ts
+
+// --- Domain Models (Simplified for Contract) ---
+export interface Event {
+  id: string;
+  organizerTelegramId: string;
+  title: string;
+  priceCzk: number;
+  capacity: number;
+  createdAt: Date;
 }
 
-export interface CNBExchangeRate {
-  country: string;
-  currency: string;
-  amount: number; // Original amount (e.g., 100)
-  code: string; // ISO Code (e.g., "JPY")
-  rate: number; // Rate for the 'amount' (e.g., 15.502)
-  czkRatePerUnit: number; // Calculated: rate / amount (e.g., 0.15502)
-  date: string; // Validated date from the file header
+export interface Ticket {
+  id: string;
+  eventId: string;
+  buyerTelegramId: string;
+  qrHash: string;
+  status: "ISSUED" | "CHECKED_IN";
+}
+
+export interface Transaction {
+  id: string;
+  eventId: string;
+  buyerTelegramId: string;
+  status: "PENDING" | "COMPLETED" | "REJECTED" | "EXPIRED";
+  expiresAt: Date;
+}
+
+// --- Data Transfer Objects (DTOs) ---
+export interface CreateEventDTO {
+  organizerTelegramId: string;
+  iban: string;
+  title: string;
+  priceCzk: number;
+  capacity: number;
+}
+
+export interface CheckoutDTO {
+  eventId: string;
+  buyerTelegramId: string;
+}
+
+export interface ResolutionDTO {
+  transactionId: string;
+  organizerTelegramId: string;
+  isApproved: boolean;
+  qrHash?: string; // Required from coordinator if isApproved is true
+}
+
+export interface ScanDTO {
+  eventId: string;
+  qrHash: string;
+}
+
+// --- Core Business Functions (To be implemented by Executor Agent) ---
+
+export async function createEvent(payload: CreateEventDTO): Promise<Event> {
+  // TODO: Implement Prisma logic
+  throw new Error("Not implemented");
+}
+
+export async function createCheckoutIntent(
+  payload: CheckoutDTO,
+): Promise<{ transactionId: string; spaydString: string; expiresAt: Date }> {
+  // TODO: Implement Prisma logic (Check capacity, create pending transaction, generate SPAYD)
+  throw new Error("Not implemented");
+}
+
+export async function resolveManualPayment(
+  payload: ResolutionDTO,
+): Promise<Ticket | null> {
+  // TODO: Implement Prisma logic (Validate ownership, update transaction, mint ticket, update ledger)
+  throw new Error("Not implemented");
+}
+
+export async function scanTicket(
+  payload: ScanDTO,
+): Promise<"OK" | "ALREADY_CHECKED_IN" | "INVALID"> {
+  // TODO: Implement Prisma logic (Look up ticket, update status to CHECKED_IN)
+  throw new Error("Not implemented");
+}
+
+export async function releaseExpiredReservations(): Promise<{
+  releasedCount: number;
+}> {
+  // TODO: Implement Prisma logic (Find PENDING transactions past expiresAt, set to EXPIRED)
+  throw new Error("Not implemented");
 }

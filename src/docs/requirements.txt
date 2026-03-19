@@ -1,53 +1,93 @@
-1. Updated Technical Stack
+# EventFlow MVP - Agentic Requirements Specification
 
-    Runtime: Node.js 22.x (LTS).
+## 1. Project Overview
+EventFlow is a backend system designed for a Telegram Mini App that allows niche event organizers to sell tickets. This MVP focuses exclusively on a **Manual QR (Czech SPAYD) payment flow** to validate the core business loop without external payment gateway dependencies.
 
-    HTTP Client: Native fetch (Stable in Node 22). No axios or got required.
+The architecture relies on a Coordinator-Executor agentic framework. This document serves as the immutable contract for the executor agents.
 
-    Validation: Valibot (Lightweight/Tree-shakable) or Zod.
+## 2. Technical Stack & Environment
+* **Runtime:** Node.js v22
+* **Language:** TypeScript
+* **ORM:** Prisma
+* **Database:** Local SQLite (`file:./dev.db`)
+* **Testing:** Node.js native test runner (`node:test`, `node:assert/strict`)
 
-    Utility: date-fns for robust date formatting.
+## 3. Agent Mandates & Constraints
+1.  **No REST APIs:** Agents must only implement native TypeScript functions. Routing and HTTP transport are out of scope for this MVP.
+2.  **Prisma Authority:** Agents are authorized to create the Prisma schema, generate the Prisma client, and run database migrations against the local SQLite file.
+3.  **Transaction Safety:** Any function mutating multiple records or checking capacity before inserting MUST use Prisma Interactive Transactions (`$transaction`) to prevent race conditions.
+4.  **Test-Driven Development:** Executor agents must not consider a task complete until the corresponding contract test in `core.test.ts` passes.
 
-2. Implementation Requirements
-A. Request Configuration
+## 4. Database Schema Requirements (SQLite via Prisma)
+The executor agent responsible for the database must define `schema.prisma` with a SQLite provider and include the following models:
 
-    Timeout: Implement a strict 5-second timeout using AbortSignal.timeout(5000).
+* **OrganizerProfile**:
+    * `telegramId` (String, Primary Key)
+    * `iban` (String) - Required for SPAYD generation.
+    * `ledgerDebt` (Float) - Defaults to 0.0.
+* **Event**:
+    * `id` (String, Primary Key, UUID/CUID)
+    * `organizerId` (String, Foreign Key to OrganizerProfile)
+    * `title` (String)
+    * `priceCzk` (Float)
+    * `capacity` (Int)
+    * `createdAt` (DateTime)
+* **Transaction**:
+    * `id` (String, Primary Key, UUID/CUID)
+    * `eventId` (String, Foreign Key to Event)
+    * `buyerTelegramId` (String)
+    * `status` (Enum/String: `PENDING`, `COMPLETED`, `REJECTED`, `EXPIRED`)
+    * `expiresAt` (DateTime)
+* **Ticket**:
+    * `id` (String, Primary Key, UUID/CUID)
+    * `eventId` (String, Foreign Key to Event)
+    * `buyerTelegramId` (String)
+    * `qrHash` (String, Unique)
+    * `status` (Enum/String: `ISSUED`, `CHECKED_IN`)
 
-    Headers: Include a professional User-Agent (e.g., CNB-Scraper-Bot/1.0 (+https://yourdomain.com)).
+## 5. Core Business Logic (The 20% MVP Contracts)
+The implementation must consist of these strictly typed functions.
 
-    Encoding: Explicitly handle the response as text().
+### A. Setup
+**`createEvent(payload: CreateEventDTO): Promise<Event>`**
+* Upserts `OrganizerProfile` using the provided `organizerTelegramId` and `iban`.
+* Creates a new `Event` record.
 
-B. The "Pipe-Delimited" Parser Logic
+### B. Checkout & Reservation
+**`createCheckoutIntent(payload: CheckoutDTO): Promise<{ transactionId: string, spaydString: string, expiresAt: Date }>`**
+* Checks if current valid tickets (`COMPLETED` + `PENDING`) are less than event `capacity`. Throws error if full.
+* Creates a `PENDING` `Transaction` record.
+* Sets `expiresAt` to exactly 15 minutes from creation.
+* Generates and returns a Czech SPAYD standard string using the event price and organizer's IBAN.
 
-The agent must implement a robust parser that:
+### C. Resolution & Ticket Minting
+**`resolveManualPayment(payload: ResolutionDTO): Promise<Ticket | null>`**
+* If `isApproved` is `false`: Updates transaction to `REJECTED`, freeing up capacity. Returns `null`.
+* If `isApproved` is `true`:
+    * Validates that `qrHash` is provided by the coordinator.
+    * Updates transaction to `COMPLETED`.
+    * Creates a `Ticket` linked to the event with the provided `qrHash`.
+    * Increases the organizer's `ledgerDebt` by `(priceCzk * 0.05) + 12`.
 
-    Skips Header Metadata: The first line is metadata (Date #Sequence). The second line contains the actual headers.
+### D. Entrance Control
+**`scanTicket(payload: ScanDTO): Promise<'OK' | 'ALREADY_CHECKED_IN' | 'INVALID'>`**
+* Finds `Ticket` by `qrHash` and `eventId`.
+* Returns `INVALID` if not found.
+* Returns `ALREADY_CHECKED_IN` if status is already `CHECKED_IN`.
+* Updates status to `CHECKED_IN` and returns `OK` if valid.
 
-    Strict Row Validation: Use the pipe (|) character as the delimiter.
+### E. Concurrency Management
+**`releaseExpiredReservations(): Promise<{ releasedCount: number }>`**
+* Finds all `Transaction` records where `status === 'PENDING'` and `expiresAt < NOW()`.
+* Updates their status to `EXPIRED`.
+* Returns the count of modified records.
 
-    Decimal Handling: Though CNB usually uses dots in the .txt version, the agent must be resilient to potential locale-based numeric strings (converting 1.234,50 patterns if they appear).
+## 6. Execution Workflow for Agents
+To bootstrap this project, the executor agents must follow this sequential pipeline:
 
-    Date Parsing: The date in the first line is usually in the format DD.MMM.YYYY (e.g., 17.Mar.2026). The agent must parse this correctly to ensure the data matches the requested date.
-
-C. Validation Schema (Input for Agent)
-
-The agent should use a schema-first approach. For instance, using Valibot:
-TypeScript
-
-import * as v from 'valibot';
-
-const CNBRowSchema = v.object({
-  country: v.string(),
-  currency: v.string(),
-  amount: v.number(),
-  code: v.string(),
-  rate: v.number(),
-});
-
-D. Error States to Handle
-
-    HTTP 404: Triggered if a date is too far in the past or the URL is malformed.
-
-    Empty Response: Handle cases where the CNB server returns a 200 OK but an empty body (common during maintenance).
-
-    Partial Data: If a row is missing a column (e.g., USD row but no Rate), the agent must log the error and continue, rather than crashing.
+1.  **Initialize:** Run `npm init -y` and install dependencies (`typescript`, `@types/node`, `prisma`, `@prisma/client`).
+2.  **Prisma Setup:** Initialize Prisma (`npx prisma init --datasource-provider sqlite`), define the models in `schema.prisma`, and execute the first migration (`npx prisma migrate dev --name init`).
+3.  **Define Types:** Create `core.ts` and define the DTO interfaces (`CreateEventDTO`, `CheckoutDTO`, etc.) and function stubs.
+4.  **Establish Tests:** Create `core.test.ts` using `node:test` covering all success and failure conditions for the 5 core functions.
+5.  **Implement Logic:** Write the Prisma Client logic inside the `core.ts` function stubs.
+6.  **Verify:** Run `node --test` until 100% of the contract tests pass.

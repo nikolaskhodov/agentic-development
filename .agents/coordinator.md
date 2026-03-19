@@ -38,6 +38,6 @@ Write a JSON file to `.development/logs/iteration_{X}_coord.json` with the follo
 
 ## Decision Logic
 
-- If `src/index.ts` does not exist or contract tests are still failing → assign `coder`.
+- If `src/core/**/*` does not exist or contract tests are still failing → assign `coder`.
 - If contract tests pass but edge-case coverage in `src/tests/` is insufficient → assign `tester`.
 - If both contract and edge-case tests pass → declare completion in `next_task` and assign `tester` for final validation.

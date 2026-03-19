@@ -35,14 +35,17 @@ export function buildCoordinatorContext(iter: number): string {
   return `\
 You are running as the Coordinator agent (iteration ${iter}).
 
-Current iteration: ${iter}
+Current requirements.iteration: ${iter}
 Expected output file: ${coordJsonPath(iter)}
 
-=== REQUIREMENTS (docs/requirements.txt) ===
-${readFileOr("docs/requirements.txt", "[file not yet created]")}
+=== REQUIREMENTS (src/docs/txt) ===
+${readFileOr("src/docs/requirements.txt", "[file not yet created]")}
 
-=== CONTRACT TESTS (contract/__tests__/) ===
-${readDirFiles("contract/__tests__")}
+=== CONTRACT TESTS (src/contract/__tests__/) ===
+${readDirFiles("src/contract/__tests__")}
+
+=== EDGE TESTS (src/tests/) ===
+${readDirFiles("src/tests")}
 
 === PREVIOUS ITERATION — COORDINATOR LOG ===
 ${prevCoord}
@@ -65,7 +68,10 @@ export function buildSubAgentContext(
     coordJsonPath(iter),
     "[coordinator log missing — run coordinator first]",
   );
-  const currentSrc = readFileOr("src/index.ts", "[file does not exist yet]");
+  const currentSrc = readFileOr(
+    "src/core/index.ts",
+    "[file does not exist yet]",
+  );
 
   return `\
 You are running as the '${agent}' agent (iteration ${iter}).
@@ -76,13 +82,13 @@ Expected output file: ${implJsonPath(iter)}
 === COORDINATOR PLAN ===
 ${coordJson}
 
-=== CURRENT src/index.ts ===
+=== CURRENT src/core/index.ts ===
 ${currentSrc}
 
-=== CONTRACT TESTS (contract/__tests__/) ===
+=== CONTRACT TESTS (src/contract/__tests__/) ===
 ${readDirFiles("src/contract/__tests__")}
 
-=== EXISTING EDGE-CASE TESTS (tests/) ===
+=== EXISTING EDGE-CASE TESTS (src/tests/) ===
 ${readDirFiles("src/tests")}
 
 Follow your agent identity precisely.
