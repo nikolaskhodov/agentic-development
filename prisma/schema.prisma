@@ -1,0 +1,44 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model OrganizerProfile {
+  telegramId  String  @id
+  iban        String
+  ledgerDebt  Float   @default(0.0)
+  events      Event[]
+}
+
+model Event {
+  id           String          @id @default(cuid())
+  organizerId  String
+  organizer    OrganizerProfile @relation(fields: [organizerId], references: [telegramId])
+  title        String
+  priceCzk     Float
+  capacity     Int
+  createdAt    DateTime        @default(now())
+  transactions Transaction[]
+  tickets      Ticket[]
+}
+
+model Transaction {
+  id              String   @id @default(cuid())
+  eventId         String
+  event           Event    @relation(fields: [eventId], references: [id])
+  buyerTelegramId String
+  status          String   @default("PENDING")
+  expiresAt       DateTime
+}
+
+model Ticket {
+  id              String @id @default(cuid())
+  eventId         String
+  event           Event  @relation(fields: [eventId], references: [id])
+  buyerTelegramId String
+  qrHash          String @unique
+  status          String @default("ISSUED")
+}

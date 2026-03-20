@@ -69,7 +69,7 @@ describe("EventFlow MVP Core Contracts", () => {
         isApproved: false,
       };
 
-      // const result = await resolveManualPayment(payload);
+      const result = await resolveManualPayment(payload);
 
       // Agent must ensure:
       assert.equal(result, null);
@@ -84,7 +84,7 @@ describe("EventFlow MVP Core Contracts", () => {
         qrHash: "coord_generated_hash_abc123",
       };
 
-      // const result = await resolveManualPayment(payload);
+      const result = await resolveManualPayment(payload);
 
       // Agent must ensure:
       assert.ok(result);
