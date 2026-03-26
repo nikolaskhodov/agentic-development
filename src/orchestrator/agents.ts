@@ -8,8 +8,7 @@ import { coordJsonPath, implJsonPath } from "./state";
 const COORDINATOR_TOOLS = ["Read", "Write", "Glob", "Grep"];
 const CODER_TOOLS = ["Read", "Write", "Edit", "Bash", "Glob", "Grep"];
 const TESTER_TOOLS = ["Read", "Write", "Edit", "Bash", "Glob", "Grep"];
-
-const CLAUDE_BIN = path.resolve("./node_modules/.bin/claude");
+const DOCKER_IMAGE = "ai-cli";
 
 function loadSystemPrompt(agent: "coordinator" | "coder" | "tester"): string {
   const p = path.resolve(`.agents/${agent}.md`);
@@ -49,7 +48,7 @@ async function runAgent(params: {
   console.log(`  ${label}`);
   console.log("━".repeat(50));
 
-  const args = [
+  const claudeArgs = [
     "--print",
     "--output-format",
     "stream-json",
@@ -60,17 +59,19 @@ async function runAgent(params: {
     "--max-turns",
     String(maxTurns),
     "--verbose",
-    // "--dangerously-skip-permissions",
   ];
 
-  // Unset CLAUDECODE so the nested-session guard doesn't fire
-  const env = { ...process.env };
-  delete env.CLAUDECODE;
+  const script = path.resolve(__dirname, "run-agent.sh");
+  const scriptArgs = [
+    DOCKER_IMAGE,
+    "claude",
+    "--allow-dangerously-skip-permissions",
+    ...claudeArgs,
+  ];
 
   return new Promise((resolve, reject) => {
-    const child = spawn(CLAUDE_BIN, args, {
-      cwd: process.cwd(),
-      env,
+    const child = spawn(script, scriptArgs, {
+      cwd,
       stdio: ["pipe", "pipe", "pipe"],
     });
 
