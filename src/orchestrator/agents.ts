@@ -8,7 +8,6 @@ import { coordJsonPath, implJsonPath } from "./state";
 const COORDINATOR_TOOLS = ["Read", "Write", "Glob", "Grep"];
 const CODER_TOOLS = ["Read", "Write", "Edit", "Bash", "Glob", "Grep"];
 const TESTER_TOOLS = ["Read", "Write", "Edit", "Bash", "Glob", "Grep"];
-const DOCKER_IMAGE = "ai-cli";
 
 function loadSystemPrompt(agent: "coordinator" | "coder" | "tester"): string {
   const p = path.resolve(`.agents/${agent}.md`);
@@ -44,10 +43,6 @@ async function runAgent(params: {
     maxTurns = 40,
   } = params;
 
-  console.log(`\n${"━".repeat(50)}`);
-  console.log(`  ${label}`);
-  console.log("━".repeat(50));
-
   const claudeArgs = [
     "--print",
     "--output-format",
@@ -63,15 +58,17 @@ async function runAgent(params: {
 
   const script = path.resolve(__dirname, "run-agent.sh");
   const scriptArgs = [
-    DOCKER_IMAGE,
     "claude",
     "--allow-dangerously-skip-permissions",
     ...claudeArgs,
   ];
 
+  console.log(`\n${"━".repeat(50)}`);
+  console.log(`  ${label}`);
+  console.log("━".repeat(50));
+
   return new Promise((resolve, reject) => {
     const child = spawn(script, scriptArgs, {
-      cwd,
       stdio: ["pipe", "pipe", "pipe"],
     });
 

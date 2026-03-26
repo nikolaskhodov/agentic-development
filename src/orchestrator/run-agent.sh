@@ -8,11 +8,16 @@ WORKSPACE=$(pwd)
 UIDGID="$(id -u):$(id -g)"
 IMAGE="ai-cli"
 
-docker run --rm -it \
+# Ensure the home volume has correct permissions on first use
+docker run --rm \
+  --mount type=volume,source=ai-cli-home,target=/new_home \
+  "$IMAGE" chmod 777 /new_home
+
+docker run --rm -i \
   -u "$UIDGID" \
-  -e HOME=/home \
+  -e HOME=/new_home \
   -w /workspace \
   -v "$WORKSPACE:/workspace" \
-  --mount type=volume,source=ai-cli-home,target=/home \
+  --mount type=volume,source=ai-cli-home,target=/new_home \
   "$IMAGE" \
   "$@"
