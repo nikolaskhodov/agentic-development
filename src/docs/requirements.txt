@@ -1,53 +1,48 @@
-1. Updated Technical Stack
+Objective:
+Build a CLI web scraper to extract literary agent profiles from agentquery.com. The scraper must be durable, strictly sequential, and maintain all state and data in a single JSON file.
 
-    Runtime: Node.js 22.x (LTS).
+Tech Stack & Constraints:
 
-    HTTP Client: Native fetch (Stable in Node 22). No axios or got required.
+    Runtime: Node.js 22.
 
-    Validation: Valibot (Lightweight/Tree-shakable) or Zod.
+    Libraries: cheerio for HTML DOM parsing. Use Node 22 native fetch API for all network requests. Use Node 22 native --test runner and node:assert for testing. No mocking libraries (e.g., nock or jest).
 
-    Utility: date-fns for robust date formatting.
+    Concurrency: Strictly sequential execution using for...of loops and await. Zero concurrency.
 
-2. Implementation Requirements
-A. Request Configuration
+    Network: No retry logic for failed requests. If a fetch fails, log the error to stderr, mark the ID as failed in state, and move on.
 
-    Timeout: Implement a strict 5-second timeout using AbortSignal.timeout(5000).
+State Management & Durability:
 
-    Headers: Include a professional User-Agent (e.g., CNB-Scraper-Bot/1.0 (+https://yourdomain.com)).
+    Storage File: A single file named scraper_data.json at the project root must act as both the database and state tracker.
 
-    Encoding: Explicitly handle the response as text().
+    Schema: The JSON must track last_page_processed (integer) and scraped_agents (object mapping agent IDs to their extracted data).
 
-B. The "Pipe-Delimited" Parser Logic
+    Durability Engine: After successfully scraping an agent profile, synchronously overwrite the state in scraper_data.json. If the CLI is interrupted (e.g., SIGINT, crash), the next run must read this file, resume from last_page_processed, and process the next items.
 
-The agent must implement a robust parser that:
+    Data Strategy: Overwrite existing data. If an agent ID already exists in scraper_data.json, fetch their profile again and overwrite the stored data to capture the latest guidelines.
 
-    Skips Header Metadata: The first line is metadata (Date #Sequence). The second line contains the actual headers.
+Execution Flow:
 
-    Strict Row Validation: Use the pipe (|) character as the delimiter.
+    Rate Limiting: Implement a configurable artificial delay between sequential network requests. This timeout value must live in src/settings.ts.
 
-    Decimal Handling: Though CNB usually uses dots in the .txt version, the agent must be resilient to potential locale-based numeric strings (converting 1.234,50 patterns if they appear).
+    Pagination (Search Results):
 
-    Date Parsing: The date in the first line is usually in the format DD.MMM.YYYY (e.g., 17.Mar.2026). The agent must parse this correctly to ensure the data matches the requested date.
+        Target: [https://www.agentquery.com/search.aspx?page=](https://www.agentquery.com/search.aspx?page=)[PAGE_NUM]&l=1
 
-C. Validation Schema (Input for Agent)
+        Extract: Parse the HTML table to find the profile link/agentid for each agent.
 
-The agent should use a schema-first approach. For instance, using Valibot:
-TypeScript
+        Termination: Loop incrementally through pages. Halt the scraper completely when a parsed page returns 0 agent results.
 
-import * as v from 'valibot';
+    Profile Extraction:
 
-const CNBRowSchema = v.object({
-  country: v.string(),
-  currency: v.string(),
-  amount: v.number(),
-  code: v.string(),
-  rate: v.number(),
-});
+        Target: [https://www.agentquery.com/agent.aspx?agentid=](https://www.agentquery.com/agent.aspx?agentid=)[ID]
 
-D. Error States to Handle
+        Extract the following exact fields: Name, Agency Name, Email Address, Additional Details (e.g., "Does not accept email queries"), CURRENT STATUS, and SUBMISSION GUIDELINES.
 
-    HTTP 404: Triggered if a date is too far in the past or the URL is malformed.
+Immutable Core Test Cases (Real Network):
 
-    Empty Response: Handle cases where the CNB server returns a 200 OK but an empty body (common during maintenance).
+    Constraint: Network requests are allowed and required. Do not mock data.
 
-    Partial Data: If a row is missing a column (e.g., USD row but no Rate), the agent must log the error and continue, rather than crashing.
+    Agent Profile Test (Fixed Anchor): Execute a fetch against agentid=108. Assert strict equality against immutable fields (e.g., Name strictly equals "Kirsten Neuhaus").
+
+    Search Results Test (Stability Heuristics): To avoid flaky tests from live data shifting, do not test page=1. Test a deep historical page (e.g., page=100). Assert schema validation (results array length > 0) and type assertions (extracted agentid matches the regex ^\d+$) rather than asserting the presence of a specific, exact agent ID on that page.
