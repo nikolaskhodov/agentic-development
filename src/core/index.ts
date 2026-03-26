@@ -1,20 +1,30 @@
-/**
- * Fetches and parses exchange rates from CNB.cz.
- * @param date - Optional date to fetch. Defaults to the latest available fixing.
- * @returns A promise resolving to an array of normalized currency objects.
- */
-export async function getCNBExchangeRates(
-  date?: Date,
-): Promise<CNBExchangeRate[]> {
-  // Implementation logic here
+export interface AgentProfile {
+  name: string;
+  agencyName: string;
+  emailAddress: string;
+  additionalDetails: string;
+  currentStatus: string;
+  submissionGuidelines: string;
 }
 
-export interface CNBExchangeRate {
-  country: string;
-  currency: string;
-  amount: number; // Original amount (e.g., 100)
-  code: string; // ISO Code (e.g., "JPY")
-  rate: number; // Rate for the 'amount' (e.g., 15.502)
-  czkRatePerUnit: number; // Calculated: rate / amount (e.g., 0.15502)
-  date: string; // Validated date from the file header
+/**
+ * Parses search results HTML and extracts a list of agent IDs.
+ * @param html The raw HTML string of the search results page.
+ * @returns Array of agent ID strings.
+ */
+export function parseSearchResults(html: string): string[] {
+  // TODO: Claude Code implements cheerio parsing here
+  throw new Error("Not implemented");
+}
+
+/**
+ * Fetches and parses an individual agent's profile HTML to extract precise fields.
+ * @param agentId The unique ID of the agent (e.g., "108").
+ * @returns A strictly typed AgentProfile object.
+ */
+export async function scrapeAgentProfile(
+  agentId: string,
+): Promise<AgentProfile> {
+  // TODO: Claude Code implements fetch and cheerio parsing here
+  throw new Error("Not implemented");
 }
