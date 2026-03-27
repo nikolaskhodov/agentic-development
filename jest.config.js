@@ -6,6 +6,7 @@ module.exports = {
   testMatch: [
     "<rootDir>/src/contract/__tests__/**/*.test.ts",
     "<rootDir>/src/core/__tests__/**/*.test.ts",
+    "<rootDir>/src/tests/**/*.test.ts",
     "<rootDir>/tests/**/*.test.ts",
   ],
   transform: {

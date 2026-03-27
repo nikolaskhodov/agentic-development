@@ -13,7 +13,7 @@ docker run --rm \
   --mount type=volume,source=ai-cli-home,target=/new_home \
   "$IMAGE" chmod 777 /new_home
 
-docker run --rm -i \
+docker run --rm -it \
   -u "$UIDGID" \
   -e HOME=/new_home \
   -w /workspace \

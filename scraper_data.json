@@ -1,0 +1,325 @@
+{
+  "last_page_processed": 5,
+  "scraped_agents": {
+    "12": {
+      "name": "Kristin  Nelson",
+      "agencyName": "Nelson Literary Agency, LLC",
+      "emailAddress": "queryme.online/1350",
+      "additionalDetails": "Does not accept email queries.",
+      "currentStatus": "This agent accepts queries",
+      "submissionGuidelines": "http://nelsonagency.com/submission-guidelines/"
+    },
+    "13": {
+      "name": "Jenny Bent",
+      "agencyName": "The Bent Agency",
+      "emailAddress": "queries@thebentagency.com",
+      "additionalDetails": "",
+      "currentStatus": "This agent accepts queries",
+      "submissionGuidelines": "http://www.thebentagency.com/submission.php http://www.thebentagency.com/agent_jenny_bent.php She only accepts email queries with the first ten pages via queries@thebentagency.com She does NOT accept SNAIL mail unsolicited queries or manuscript submissions"
+    },
+    "15": {
+      "name": "Jessica  Faust",
+      "agencyName": "BookEnds Literary Agency",
+      "emailAddress": "",
+      "additionalDetails": "Does not accept email queries.",
+      "currentStatus": "This agent accepts queries",
+      "submissionGuidelines": "http://bookendsliterary.com/index.php/submissions/ Submission preference: https://querymanager.com/query/1006"
+    },
+    "16": {
+      "name": "Kim Lionetti",
+      "agencyName": "BookEnds, LLC",
+      "emailAddress": "klionetti@bookendsliterary.com",
+      "additionalDetails": "",
+      "currentStatus": "This agent accepts queries",
+      "submissionGuidelines": "http://bookendsliterary.com/index.php/submissions/ Please include the word \"query\" or \"submission\" in your subject heading of your email queries. Email: brief query only (no attachments) In an attempt to run a \"greener\" business, BookEnds is no longer accepting unsolicited proposal packages"
+    },
+    "17": {
+      "name": "Helen Breitwieser",
+      "agencyName": "Cornerstone Literary Agency",
+      "emailAddress": "hb@cornerstoneliterary.com",
+      "additionalDetails": "",
+      "currentStatus": "This agent accepts queries",
+      "submissionGuidelines": "http://www.cornerstoneliterary.com/ Snail mail query or email query via info@cornerstoneliterary.com"
+    },
+    "18": {
+      "name": "Ethan  Ellenberg",
+      "agencyName": "The Ethan Ellenberg Literary Agency",
+      "emailAddress": "agent@ethanellenberg.com",
+      "additionalDetails": "",
+      "currentStatus": "This agent accepts queries",
+      "submissionGuidelines": "http://ethanellenberg.com/submission-guidelines/ Snail mail/fiction: query, synopsis, first 50 pages, & SASE Snail mail/non-fiction: query and book proposal, which should include an outline of material, sample material, author bio, SASE Email: query with first sample chapter and synopsis pasted in the body of the email; they only respond if they're interested"
+    },
+    "20": {
+      "name": "Stephanie Rostan",
+      "agencyName": "Levine Greenberg Rostan Literary Agency",
+      "emailAddress": "srostan@lgrliterary.com",
+      "additionalDetails": "",
+      "currentStatus": "This agent is closed to queries",
+      "submissionGuidelines": "http://www.levinegreenberg.com/how-to-submit/ This agent is taking on very few new clients Email: query only via submit@levinegreenberg.com or online submission form via their agency website"
+    },
+    "21": {
+      "name": "Nancy Yost",
+      "agencyName": "Nancy Yost Literary Agency",
+      "emailAddress": "QueryNancy@nyliterary.com",
+      "additionalDetails": "",
+      "currentStatus": "This agent accepts queries",
+      "submissionGuidelines": "http://www.nyliterary.com/www.nyliterary.com/__Submission_Guidelines.html"
+    },
+    "23": {
+      "name": "Barbara Lowenstein",
+      "agencyName": "Lowenstein Associates",
+      "emailAddress": "assistant@bookhaven.com",
+      "additionalDetails": "",
+      "currentStatus": "This agent accepts queries",
+      "submissionGuidelines": "http://www.lowensteinassociates.com/submission.html By e-mail: Please send us a one-page query letter, along with the first ten pages pasted in the body of the message (if fiction; for non-fiction, please send only a query letter), by email to assistant(at)bookhaven.com Please put the word QUERY and the title of your project in the subject field of your email and address it (the query) to the agent of your choice. Please do not send an attachment as the message will be deleted without being read and no reply will be sent. We reply to all queries (which follow the guidelines) and generally send a response within 2-4 weeks. There is no e-mail auto-responder at this time. If you put QUERY in the subject line, the filter will keep it in the right folder. By mail: For Fiction: Mail a query letter, short synopsis, first chapter and a S.A.S.E (Self-Addressed Stamped Envelope). For Nonfiction: Mail a query letter, proposal, if available, or else a project overview and a S.A.S.E (Self-Addressed Stamped Envelope). To address as listed. Please note, if you do not include a S.A.S.E., we will not be able to respond to your submission. Please allow 4-6 weeks for our response. Please do not call to pitch your query or fax queries."
+    },
+    "25": {
+      "name": "Dorian Karchmar",
+      "agencyName": "William Morris Endeavor",
+      "emailAddress": "dkar@wmeentertainment.com",
+      "additionalDetails": "",
+      "currentStatus": "This agent accepts queries",
+      "submissionGuidelines": "Email: query only Snail Mail: query with SASE"
+    },
+    "28": {
+      "name": "Jennifer Jackson",
+      "agencyName": "Donald Maass Literary Agency",
+      "emailAddress": "query.jjackson@maassagency.com",
+      "additionalDetails": "",
+      "currentStatus": "This agent is closed to queries",
+      "submissionGuidelines": "Currently CLOSED to queries except by referral. For updates please see: http://maassagency.com/jennifer-jackson/"
+    },
+    "29": {
+      "name": "Donald Maass",
+      "agencyName": "Donald Maass Literary Agency",
+      "emailAddress": "info@maassagency.com",
+      "additionalDetails": "",
+      "currentStatus": "This agent accepts queries",
+      "submissionGuidelines": "http://www.maassagency.com/submissions.html Email: query via info@maassagency.com Snail mail: one-page query, first 5 pages & SASE"
+    },
+    "31": {
+      "name": "Michael  Larsen",
+      "agencyName": "Larsen Pomada Literary Agency",
+      "emailAddress": "",
+      "additionalDetails": "Does not accept email queries.",
+      "currentStatus": "This agent accepts queries",
+      "submissionGuidelines": "http://www.larsenpomada.com/michael-larsen/ For nonfiction, please read Michael’s How to Write a Book Proposal book–available through your library or bookstore–so you will know exactly what editors need. Then, before you start writing, send him the title, subtitle and your promotion plan via email. If sent as email, please include the information in the body of your email with NO attachments. Please allow up to two weeks for a response."
+    },
+    "32": {
+      "name": "Elizabeth Pomada",
+      "agencyName": "Larsen Pomada Literary Agency",
+      "emailAddress": "larsenpoma@aol.com",
+      "additionalDetails": "",
+      "currentStatus": "This agent accepts queries",
+      "submissionGuidelines": "http://www.larsenpomada.com/elizabeth-pomada/ Please note: Elizabeth cannot take the time to read a full manuscript if other agents are reading it. That’s why she asks for complete manuscripts, on an exclusive basis, when she is interested in a project."
+    },
+    "34": {
+      "name": "Lucienne Diver",
+      "agencyName": "The Knight Agency, Inc.",
+      "emailAddress": "",
+      "additionalDetails": "",
+      "currentStatus": "This agent is closed to queries",
+      "submissionGuidelines": "Please note that this agent in now a published author and is focusing mainly on her own publishing pursuits."
+    },
+    "35": {
+      "name": "Eleanor Wood",
+      "agencyName": "Spectrum Literary Agency",
+      "emailAddress": "",
+      "additionalDetails": "Does not accept email queries.",
+      "currentStatus": "This agent accepts queries",
+      "submissionGuidelines": "http://www.spectrumliteraryagency.com/instructions.htm Snail Mail: query, first 10 pages of your manuscript & SASE"
+    },
+    "36": {
+      "name": "Barbara Collins Rosenberg",
+      "agencyName": "The Rosenberg Group",
+      "emailAddress": "",
+      "additionalDetails": "Does not accept email queries.",
+      "currentStatus": "This agent accepts queries",
+      "submissionGuidelines": "http://www.rosenberggroup.com/submitfiction.htm http://www.rosenberggroup.com/nonfictionproposal.htm Does not accept email queries Snail Mail: send one-page query letter only (do not send sample chapters or synopsis) SEE AGENCY ADDRESS HERE: http://www.rosenberggroup.com/index.htm"
+    },
+    "37": {
+      "name": "Daniel Lazar",
+      "agencyName": "Writers House",
+      "emailAddress": "dlazar@writershouse.com",
+      "additionalDetails": "",
+      "currentStatus": "This agent accepts queries",
+      "submissionGuidelines": "http://www.publishersmarketplace.com/members/DanielLazar/ (follow his submission guidelines on PM page -- not agency website) Please only query one agent within this agency Email: query with first 3-5 pages of the manuscript pasted into the body of the email (no attachments) Snail Mail: query with first 3-5 pages of manuscript & SASE"
+    },
+    "38": {
+      "name": "Simon Lipskar",
+      "agencyName": "Writers House",
+      "emailAddress": "slipskar@writershouse.com",
+      "additionalDetails": "Does not accept email queries.",
+      "currentStatus": "This agent accepts queries",
+      "submissionGuidelines": "http://www.writershouse.com/content/submissions.asp Please do not query two agents within the agency simultaneously. Snail Mail: query with SASE Often requests exclusives on partials or fulls"
+    },
+    "39": {
+      "name": "Jillian Manus",
+      "agencyName": "Manus & Associates Literary Agency",
+      "emailAddress": "jillian@manuslit.com",
+      "additionalDetails": "",
+      "currentStatus": "This agent is closed to queries",
+      "submissionGuidelines": "http://www.manuslit.com/flash/index.html PLEASE REFERENCE SUBMISSION GUIDELINES ON WEBSITE"
+    },
+    "41": {
+      "name": "Jandy Nelson",
+      "agencyName": "Manus & Associates Literary Agency",
+      "emailAddress": "jandy@manuslit.com",
+      "additionalDetails": "",
+      "currentStatus": "This agent is closed to queries",
+      "submissionGuidelines": "http://www.manuslit.com/flash/index.html Snail Mail/fiction: query with first 30 pages Email/fiction: query only Snail Mail/nonfiction: complete book proposal Emai/nonfiction: query only"
+    },
+    "43": {
+      "name": "Laurie Abkemeier",
+      "agencyName": "DeFiore and Company",
+      "emailAddress": "lma (at) defioreandco.com",
+      "additionalDetails": "",
+      "currentStatus": "This agent accepts queries",
+      "submissionGuidelines": "http://www.defioreandco.com/submissions Although she prefers email queries, she also accepts snail mail queries with SASE Email: despite what the agency website says, please query via lma (at) defioreandco.com (no attachments); be sure to put the work QUERY in the subject line Snail Mail: query with SASE"
+    },
+    "44": {
+      "name": "Brian DeFiore",
+      "agencyName": "DeFiore and Company",
+      "emailAddress": "Querybrian@defioreandco.com",
+      "additionalDetails": "",
+      "currentStatus": "This agent accepts queries",
+      "submissionGuidelines": "http://www.defioreandco.com/submissions"
+    },
+    "45": {
+      "name": "Kate Garrick",
+      "agencyName": "The Karpfinger Agency",
+      "emailAddress": "kate@karpfinger.com",
+      "additionalDetails": "",
+      "currentStatus": "This agent accepts queries",
+      "submissionGuidelines": "She prefers email queries as per the below guidelines Email: query via kate@karpfinger.com (no attachments) and first five pages (if submitting a query for fiction or memoir)"
+    },
+    "46": {
+      "name": "Betsy Amster",
+      "agencyName": "Betsy Amster Literary Enterprises",
+      "emailAddress": "b.amster.assistant@gmail.com (adult titles); b.amster.kidsbooks@gmail.com (children's & YA)",
+      "additionalDetails": "",
+      "currentStatus": "This agent accepts queries",
+      "submissionGuidelines": "http://amsterlit.com/site/submission-guidelines/ Email submissions for adult titles: b.amster.assistant@gmail.com (For fiction or memoirs, please embed the first three pages in the body of your e-mail; for nonfiction, please embed your proposal.) Email submissions for children's and teen titles: b.amster.kidsbooks@gmail.com (Please embed the text of your picture book or the first six pages of your novel in the e-mail. No illustrations, please.) Because the volume of e-mail submissions is so high, please note that the agency responds only to e-mail queries of interest. Please also note that we are no longer accepting snail mail queries."
+    },
+    "47": {
+      "name": "Kathleen  Anderson",
+      "agencyName": "Anderson Literary Management, LLC",
+      "emailAddress": "kathleen@andersonliterary.com",
+      "additionalDetails": "Does not accept email queries.",
+      "currentStatus": "This agent is closed to queries",
+      "submissionGuidelines": "http://www.andersonliterary.com/web/submissions/index.html Accepting new clients through referral only"
+    },
+    "48": {
+      "name": "Jill Grinberg",
+      "agencyName": "Jill Grinberg Literary Management",
+      "emailAddress": "info@jillgrinbergliterary.com",
+      "additionalDetails": "",
+      "currentStatus": "This agent accepts queries",
+      "submissionGuidelines": "http://www.jillgrinbergliterary.com/ Please send your query letter to info@jillgrinbergliterary.com and attach the first 50 pages (fiction) or proposal (non-fiction) as a .doc file. All submissions will be read, but electronic mail is preferred."
+    },
+    "49": {
+      "name": "Faye  Bender",
+      "agencyName": "Faye Bender Literary Agency",
+      "emailAddress": "info@fbliterary.com",
+      "additionalDetails": "",
+      "currentStatus": "This agent accepts queries",
+      "submissionGuidelines": "http://www.fbliterary.com/submission-guidelines/ Snail Mail/Nonfiction: proposal and resume Snail Mail/Fiction: query with ten sample pages with SASE Email: query with ten sample pages to info@fbliterary.com"
+    },
+    "50": {
+      "name": "Giles Anderson",
+      "agencyName": "The Anderson Literary Agency, Inc.",
+      "emailAddress": "gilescanderson@gmail.com",
+      "additionalDetails": "",
+      "currentStatus": "This agent accepts queries",
+      "submissionGuidelines": "http://www.publishersmarketplace.com/members/Giles/ This agent only accepts brief email queries Email: query only"
+    },
+    "52": {
+      "name": "Matthew Bialer",
+      "agencyName": "Sanford J. Greenburger Associates",
+      "emailAddress": "LRibar@sjga.com (for queries)",
+      "additionalDetails": "",
+      "currentStatus": "This agent accepts queries",
+      "submissionGuidelines": "http://greenburger.com/submissions/ http://greenburger.com/agent/matt-bialer-2/"
+    },
+    "53": {
+      "name": "Julie Barer",
+      "agencyName": "Barer Literary, LLC",
+      "emailAddress": "submissions@barerliterary.com",
+      "additionalDetails": "",
+      "currentStatus": "This agent accepts queries",
+      "submissionGuidelines": "http://www.barerliterary.com/guidelines.html Email: query only via submissions@barerliterary.com (no attachments) Snail Mail/fiction & nonfiction: query with S.A.S.E Do not query via phone or fax"
+    },
+    "54": {
+      "name": "Peter McGuigan",
+      "agencyName": "Foundry Literary + Media",
+      "emailAddress": "pmsubmissions@foundrymedia.com",
+      "additionalDetails": "",
+      "currentStatus": "This agent accepts queries",
+      "submissionGuidelines": "http://www.foundrymedia.com/submissions"
+    },
+    "55": {
+      "name": "Daniel Mandel",
+      "agencyName": "Sanford J. Greenburger Associates",
+      "emailAddress": "querydm@sjga.com",
+      "additionalDetails": "",
+      "currentStatus": "This agent accepts queries",
+      "submissionGuidelines": "http://greenburger.com/submissions/ http://greenburger.com/agent/dan-mandel/"
+    },
+    "56": {
+      "name": "Theresa Park",
+      "agencyName": "The Park Literary Group",
+      "emailAddress": "queries@parkliterary (dot) com",
+      "additionalDetails": "",
+      "currentStatus": "This agent accepts queries",
+      "submissionGuidelines": "http://www.parkliterary.com/contact.asp"
+    },
+    "57": {
+      "name": "Elyse Cheney",
+      "agencyName": "Elyse Cheney Literary Associates",
+      "emailAddress": "submissions@cheneyliterary.com",
+      "additionalDetails": "",
+      "currentStatus": "This agent accepts queries",
+      "submissionGuidelines": "http://www.publishersmarketplace.com/members/cheney/ Please email a query to submissions@cheneyliterary.com Snail mail: query only"
+    },
+    "58": {
+      "name": "Faith Hamlin",
+      "agencyName": "Sanford J. Greenburger Associates",
+      "emailAddress": "fhamlin {at} sjga {dot} com",
+      "additionalDetails": "",
+      "currentStatus": "This agent is closed to queries",
+      "submissionGuidelines": "http://greenburger.com/submissions/ http://greenburger.com/agent/faith-hamlin-2/ Faith is looking particularly for well-established authors and illustrators with substantial platforms. She prefers to receive submissions by referral."
+    },
+    "59": {
+      "name": "Heide Lange",
+      "agencyName": "Sanford J. Greenburger Associates",
+      "emailAddress": "queryhl@sjga.com",
+      "additionalDetails": "",
+      "currentStatus": "This agent is closed to queries",
+      "submissionGuidelines": "http://greenburger.com/submissions/ http://greenburger.com/agent/heide-lange-3/ query by referral only"
+    },
+    "60": {
+      "name": "Carole Bidnick",
+      "agencyName": "Bidnick & Company",
+      "emailAddress": "bidnick@comcast.net",
+      "additionalDetails": "",
+      "currentStatus": "This agent accepts queries",
+      "submissionGuidelines": "Only accepts email queries"
+    },
+    "61": {
+      "name": "Alex Glass",
+      "agencyName": "Glass Literary Management",
+      "emailAddress": "",
+      "additionalDetails": "Does not accept email queries.",
+      "currentStatus": "This agent is closed to queries",
+      "submissionGuidelines": ""
+    },
+    "63": {
+      "name": "Scott  Miller",
+      "agencyName": "Trident Media Group, LLC",
+      "emailAddress": "smiller@tridentmediagroup.com",
+      "additionalDetails": "",
+      "currentStatus": "This agent accepts queries",
+      "submissionGuidelines": "http://www.tridentmediagroup.com/submissions.html http://www.tridentmediagroup.com/scott_miller.html"
+    }
+  }
+}

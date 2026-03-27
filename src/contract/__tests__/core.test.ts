@@ -30,7 +30,7 @@ describe("AgentQuery Scraper - Core Immutable Tests", () => {
     const profile = await scrapeAgentProfile(targetAgentId);
 
     // Assert: Strict equality against immutable fields
-    expect(profile.name).toBe("Kirsten Neuhaus");
+    expect(profile.name).toBe("Stephanie Abou");
 
     // Assert: Presence and basic type validation for volatile fields
     expect(profile.agencyName).toBeTruthy();

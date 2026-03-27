@@ -10,6 +10,7 @@
     "test": "jest",
     "test:contract": "jest --testPathPattern=contract",
     "test:edge": "jest --testPathPattern=tests",
+    "scrape": "ts-node src/core/cli.ts",
     "prettier:fix": "prettier --write '**/*.{ts,tsx,json,md}'"
   },
   "devDependencies": {
@@ -22,5 +23,8 @@
     "ts-jest": "^29.1.5",
     "ts-node": "^10.9.2",
     "typescript": "^5.4.5"
+  },
+  "dependencies": {
+    "cheerio": "^1.2.0"
   }
 }
